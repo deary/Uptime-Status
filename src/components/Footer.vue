@@ -31,39 +31,6 @@
     </Transition>
 
     <div class="flex flex-col items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-      <div class="flex items-center gap-6">
-        <a 
-          :href="pkg.repository.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
-        >
-          <Icon icon="ri:github-line" class="w-5 h-5" />
-        </a>
-        <a 
-          :href="pkg.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
-        >
-          <Icon icon="carbon:home" class="w-5 h-5" />
-        </a>
-        <a 
-          :href="`mailto:${pkg.email}`"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
-        >
-          <Icon icon="carbon:email" class="w-5 h-5" />
-        </a>
-      </div>
       <div class="flex flex-col items-center gap-1">
         <div>
           <a
@@ -80,16 +47,6 @@
             rel="noopener noreferrer"
             class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
           >{{ t('footer.uptimeRobot') }}</a> {{ t('footer.apiInterface') }} | {{ t('footer.checkFrequency') }}
-        </div>
-        <div>
-          {{ t('footer.copyright') }} © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }} <a
-            :href="pkg.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
-          >
-            {{ pkg.author }}
-          </a>
         </div>
       </div>
     </div>
