@@ -33,20 +33,21 @@
     <div class="flex flex-col items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
       <div class="flex flex-col items-center gap-1">
         <div>
-          <a
-            :href="pkg.repositoryUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
-          >Uptime-Status</a> {{ t('footer.version') }} {{ pkg.version }}
-        </div>
-        <div>
           {{ t('footer.poweredBy') }} <a
             href="https://uptimerobot.com"
             target="_blank"
             rel="noopener noreferrer"
             class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
           >{{ t('footer.uptimeRobot') }}</a> {{ t('footer.apiInterface') }} | {{ t('footer.checkFrequency') }}
+        </div>
+        <div>
+          {{ t('footer.copyright') }} © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }}
+          <a
+            href="https://github.com/JLinmr/Uptime-Status"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+          >Version {{ pkg.version }}</a>
         </div>
       </div>
     </div>
