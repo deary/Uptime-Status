@@ -13,7 +13,12 @@ export class RateLimitError extends Error {
 const trim = (v) => v?.replace(/^["']|["']$/g, '').trim()
 const absUrl = (path) => path.startsWith('http') ? path : `${API}${path.startsWith('/') ? path : `/${path}`}`
 
-const keyOf = (o = {}) => trim(o.apiKey) || trim(o.api_key)  || trim(o?.env?.UPTIMEROBOT_API_KEY) || trim(o?.env?.VITE_UPTIMEROBOT_API_KEY)  || trim(process.env.UPTIMEROBOT_API_KEY) || trim(process.env.VITE_UPTIMEROBOT_API_KEY)
+// EdgeOne Edge Functions run in an edge isolate with no `process` global. Reading
+// process.env unconditionally threw "ReferenceError: process is not defined" and
+// the endpoint answered 500, so every value below has to be read defensively.
+const envOf = (k) => (typeof process !== 'undefined' && process.env ? process.env[k] : undefined)
+
+const keyOf = (o = {}) => trim(o.apiKey) || trim(o.api_key)  || trim(o?.env?.UPTIMEROBOT_API_KEY) || trim(o?.env?.VITE_UPTIMEROBOT_API_KEY)  || trim(envOf('UPTIMEROBOT_API_KEY')) || trim(envOf('VITE_UPTIMEROBOT_API_KEY'))
 
 async function get(apiKey, url) {
   const res = await fetch(url, {
