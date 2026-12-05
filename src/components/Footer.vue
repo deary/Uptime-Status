@@ -42,6 +42,12 @@
         </div>
         <div>
           {{ t('footer.copyright') }} © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }}
+          <a
+            href="https://github.com/JLinmr/Uptime-Status"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+          >Version {{ pkg.version }}</a>
         </div>
       </div>
     </div>
