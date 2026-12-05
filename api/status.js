@@ -64,9 +64,13 @@ export async function fetchMonitorStatus({ apiKey } = {}) {
   const key = keyOf({ apiKey })
   if (!key) throw new Error('缺少 API Key')
   const since = new Date(Date.now() - DAY30).toISOString()
+  // /incidents is not available on the free UptimeRobot plan: it answers 429
+  // ("Too many requests", code 000-014) even with quota left, and since it ran in a
+  // Promise.all it took the whole /api/status response down with it. Monitors already
+  // carry `lastIncident`, so the incident history is only a best-effort enrichment.
   const [monitors, incidents] = await Promise.all([
     paginate(key, '/monitors?limit=200'),
-    paginate(key, `/incidents?started_after=${encodeURIComponent(since)}`)
+    paginate(key, `/incidents?started_after=${encodeURIComponent(since)}`).catch(() => [])
   ])
   const byMonitor = mergeIncidents(incidents, monitors)
   return {
